@@ -7,67 +7,45 @@
   </head>
   <body>
     <div id="widget">
-      <div class="layout">
-        <div class="main">
-          <header class="header">
-            <h1 class="title">Published supertabs</h1>
-            <span id="count" class="badge" hidden></span>
-            <span id="stale" class="badge badge-stale" hidden>Stale</span>
-            <button id="refresh" class="icon-btn" type="button" aria-label="Refresh supertabs" title="Refresh">
-              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg>
-            </button>
-          </header>
+      <header class="header">
+        <h1 class="title">Published supertabs</h1>
+        <span id="count" class="badge" hidden></span>
+        <span id="stale" class="badge badge-stale" hidden>Stale</span>
+        <button id="refresh" class="icon-btn" type="button" aria-label="Refresh supertabs" title="Refresh">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg>
+        </button>
+      </header>
 
-          <main class="body">
-            <section id="loading" class="state-panel" aria-live="polite" aria-label="Loading">
-              <div class="skeleton"></div>
-              <div class="skeleton"></div>
-              <div class="skeleton"></div>
-            </section>
+      <main class="body">
+        <section id="loading" class="state-panel" aria-live="polite" aria-label="Loading">
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+        </section>
 
-            <section id="empty" class="state-panel state-center">
-              <p class="state-title">No published supertabs yet</p>
-              <p class="state-text">Once an admin publishes a supertab, it will show up here.</p>
-              <button id="empty-retry" class="btn" type="button">Check again</button>
-            </section>
+        <section id="empty" class="state-panel state-center">
+          <p class="state-title">No published supertabs yet</p>
+          <p class="state-text">Once an admin publishes a supertab, it will show up here.</p>
+          <button id="empty-retry" class="btn" type="button">Check again</button>
+        </section>
 
-            <section id="error" class="state-panel state-center" role="alert">
-              <p class="state-title">Something went wrong</p>
-              <p id="error-text" class="state-text"></p>
-              <button id="error-retry" class="btn" type="button">Retry</button>
-            </section>
+        <section id="error" class="state-panel state-center" role="alert">
+          <p class="state-title">Something went wrong</p>
+          <p id="error-text" class="state-text"></p>
+          <button id="error-retry" class="btn" type="button">Retry</button>
+        </section>
 
-            <section id="connect" class="state-panel state-center" role="alert">
-              <p class="state-title">Connect HERE Platform</p>
-              <p class="state-text">Connect the HERE Platform connector in Manage Connectors, then try again.</p>
-              <button id="connect-retry" class="btn" type="button">Try again</button>
-            </section>
+        <section id="connect" class="state-panel state-center" role="alert">
+          <p class="state-title">Connect HERE Platform</p>
+          <p class="state-text">Connect the HERE Platform connector in Manage Connectors, then try again.</p>
+          <button id="connect-retry" class="btn" type="button">Try again</button>
+        </section>
 
-            <section id="data" class="state-panel">
-              <ul id="list" class="list"></ul>
-              <p id="status" class="status" role="status" aria-live="polite"></p>
-            </section>
-          </main>
-        </div>
-
-        <aside class="side" aria-label="Time and notifications">
-          <section class="clock" aria-label="Current time">
-            <time id="clock-time" class="clock-time">--:--:--</time>
-            <span id="clock-date" class="clock-date"></span>
-            <span id="clock-tz" class="clock-tz"></span>
-          </section>
-
-          <section class="notices" aria-labelledby="notices-title">
-            <div class="notices-head">
-              <h2 id="notices-title" class="notices-title">Notifications</h2>
-              <span id="notices-count" class="badge" hidden></span>
-              <button id="notices-clear" class="link-btn" type="button" aria-label="Clear all notifications" hidden>Clear</button>
-            </div>
-            <p id="notices-empty" class="notices-empty">All quiet. Activity from this widget will appear here.</p>
-            <ul id="notices-list" class="notices-list" role="log" aria-live="polite" aria-label="Notifications"></ul>
-          </section>
-        </aside>
-      </div>
+        <section id="data" class="state-panel">
+          <ul id="list" class="list"></ul>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </section>
+      </main>
     </div>
     <script type="module" src="/src/main.js"></script>
   </body>

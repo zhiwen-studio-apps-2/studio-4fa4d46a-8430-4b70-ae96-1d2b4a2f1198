@@ -1,7 +1,6 @@
 import { connect } from '@here-io/studio';
 import './styles.css';
 import { parseToolPayload, extractSupertabs, isSuccess } from './supertabs.js';
-import { initSidePanel, notify } from './side-panel.js';
 
 /** @typedef {import('./supertabs.js').Supertab} Supertab */
 
@@ -28,7 +27,6 @@ let connectors = null;
 /** @type {Supertab[]} */
 let tabs = [];
 let loadedAt = 0;
-let staleNotified = false;
 /** @type {{ type: string, id?: Record<string, string>, name?: string } | null} */
 let instrumentContext = null;
 let opening = false;
@@ -42,16 +40,11 @@ function showState(state) {
 function showError(message) {
   errorTextEl.textContent = message;
   showState('error');
-  notify('error', message);
 }
 
 function handleRefusal(error) {
   const code = error && error.code;
-  if (code === 'ERROR_STUDIO_CONNECTOR_USER_NOT_AUTHORIZED') {
-    showState('connect');
-    notify('error', 'HERE Platform is not connected.');
-    return;
-  }
+  if (code === 'ERROR_STUDIO_CONNECTOR_USER_NOT_AUTHORIZED') return showState('connect');
   if (code === 'ERROR_STUDIO_CONNECTORS_UNAVAILABLE') return showError('Open this app in HERE Enterprise Browser.');
   if (code === 'ERROR_STUDIO_CONNECTORS_NOT_ENABLED') return showError('This app is not set up to use connectors.');
   if (code === 'ERROR_STUDIO_CONNECTOR_NOT_ASSIGNED') return showError("You don't have access to HERE Platform.");
@@ -102,10 +95,6 @@ function renderList() {
 function updateStale() {
   const isStale = loadedAt > 0 && Date.now() - loadedAt > STALE_AFTER_MS;
   staleEl.hidden = !isStale;
-  if (isStale && !staleNotified) {
-    staleNotified = true;
-    notify('info', 'Supertab list is over 5 minutes old. Refresh to update.');
-  }
 }
 
 async function load() {
@@ -113,7 +102,6 @@ async function load() {
   setStatus('');
   countEl.hidden = true;
   staleEl.hidden = true;
-  staleNotified = false;
 
   if (!connectors) connectors = await connectToHere();
   if (!connectors) return;
@@ -138,12 +126,10 @@ async function load() {
     loadedAt = Date.now();
     if (tabs.length === 0) {
       showState('empty');
-      notify('info', 'No published supertabs found.');
       return;
     }
     showState('data');
     renderList();
-    notify('success', 'Loaded ' + tabs.length + (tabs.length === 1 ? ' supertab.' : ' supertabs.'));
   } catch (error) {
     handleRefusal(error);
   }
@@ -161,18 +147,14 @@ async function openTab(tab) {
     const result = await connectors.callTool(PLATFORM_CONNECTOR_ID, 'open-supertab', args);
     if (result.isError || !isSuccess(parseToolPayload(result))) {
       setStatus('Could not open ' + tab.title + '.');
-      notify('error', 'Could not open ' + tab.title + '.');
     } else {
       setStatus('Opened ' + tab.title + '.');
-      notify('success', 'Opened ' + tab.title + '.');
     }
   } catch (error) {
     if (error && error.code === 'ERROR_STUDIO_CONNECTOR_USER_NOT_AUTHORIZED') {
       showState('connect');
-      notify('error', 'HERE Platform is not connected.');
     } else {
       setStatus('Could not open ' + tab.title + '.');
-      notify('error', 'Could not open ' + tab.title + '.');
     }
   } finally {
     opening = false;
@@ -192,7 +174,6 @@ function initFdc3() {
         instrumentContext = { type: 'fdc3.instrument', id: { ticker: ticker.slice(0, 24) } };
         if (typeof context.name === 'string') instrumentContext.name = context.name.slice(0, 80);
         setStatus('Supertabs will open with ' + ticker.slice(0, 24) + ' in context.');
-        notify('info', 'Instrument in context: ' + ticker.slice(0, 24));
       } catch {
         /* ignore callback errors */
       }
@@ -211,7 +192,6 @@ function wire() {
 }
 
 showState('loading');
-initSidePanel();
 initFdc3();
 wire();
 load();
